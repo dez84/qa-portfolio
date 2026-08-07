@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desmoine Smith — QA Automation &amp; SDET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0a0e16;
+    --navy:#0e1420;
+    --navy-panel:#121a28;
+    --line:#1f2937;
+    --brass:#c9a24b;
+    --brass-dim:#8a7233;
+    --off-white:#e9e6dc;
+    --grey:#8b93a3;
+    --pass:#4ade80;
+    --pass-dim:#1f4a34;
+    --pending:#e0b04d;
+    --font-mono:'IBM Plex Mono', monospace;
+    --font-sans:'IBM Plex Sans', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--navy-deep);
+    color:var(--off-white);
+    font-family:var(--font-sans);
+    line-height:1.6;
+  }
+  a{color:var(--brass);}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+
+  /* faint blueprint grid */
+  .grid-bg{
+    position:fixed;inset:0;z-index:-1;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.18;
+    mask-image:linear-gradient(to bottom, black, transparent 85%);
+  }
+
+  header{padding:22px 0;border-bottom:1px solid var(--line);}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;}
+  .brand{font-family:var(--font-mono);font-weight:600;letter-spacing:0.06em;font-size:14px;color:var(--off-white);}
+  .brand span{color:var(--brass);}
+  nav a{
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:0.04em;
+    color:var(--grey);text-decoration:none;margin-left:26px;
+  }
+  nav a:hover{color:var(--brass);}
+
+  /* HERO — terminal signature */
+  .hero{padding:74px 0 56px;}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.14em;
+    color:var(--brass-dim);text-transform:uppercase;margin-bottom:14px;
+  }
+  h1{
+    font-family:var(--font-sans);font-weight:700;font-size:clamp(30px,4.4vw,46px);
+    margin:0 0 14px;line-height:1.12;color:var(--off-white);
+  }
+  h1 em{font-style:normal;color:var(--brass);}
+  .sub{color:var(--grey);font-size:16px;max-width:560px;margin-bottom:34px;}
+
+  .terminal{
+    background:var(--navy-panel);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:11px 14px;border-bottom:1px solid var(--line);
+    background:#0d1220;
+  }
+  .dot{width:10px;height:10px;border-radius:50%;background:#3a4252;}
+  .terminal-title{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--grey);
+    margin-left:6px;letter-spacing:0.03em;
+  }
+  .terminal-body{
+    font-family:var(--font-mono);font-size:13.5px;padding:20px 22px 24px;
+    color:#c7d0dd; min-height:210px;
+  }
+  .tl{white-space:pre;}
+  .tl .muted{color:var(--grey);}
+  .tl .pass{color:var(--pass);}
+  .tl .brass{color:var(--brass);}
+  .cursor{display:inline-block;width:7px;height:14px;background:var(--brass);vertical-align:middle;margin-left:2px;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){.cursor{animation:none;}}
+
+  /* SECTION shell */
+  section{padding:58px 0;border-top:1px solid var(--line);}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:30px;flex-wrap:wrap;gap:10px;}
+  .section-label{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--brass-dim);
+  }
+  h2{font-size:22px;margin:4px 0 0;font-weight:700;color:var(--off-white);}
+
+  /* TOOLKIT */
+  .toolkit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;}
+  .tool-card{
+    border:1px solid var(--line);background:var(--navy-panel);
+    border-radius:6px;padding:16px 18px;
+  }
+  .tool-card h3{
+    font-family:var(--font-mono);font-size:13px;letter-spacing:0.03em;
+    color:var(--brass);margin:0 0 8px;text-transform:uppercase;
+  }
+  .tool-card p{margin:0;color:var(--grey);font-size:13.5px;}
+
+  /* PROJECTS */
+  .project{
+    border:1px solid var(--line);background:var(--navy-panel);
+    border-radius:8px;padding:24px 26px;margin-bottom:16px;
+  }
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+  .project h3{font-size:18px;margin:0 0 6px;color:var(--off-white);}
+  .project .desc{color:var(--grey);font-size:14.5px;margin:0 0 14px;max-width:640px;}
+  .status{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;
+    padding:4px 10px;border-radius:20px;white-space:nowrap;text-transform:uppercase;
+  }
+  .status.live{background:var(--pass-dim);color:var(--pass);border:1px solid #2b6b48;}
+  .status.progress{background:#3a2f14;color:var(--pending);border:1px solid #5c4a1e;}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .chip{
+    font-family:var(--font-mono);font-size:11.5px;color:var(--grey);
+    border:1px solid var(--line);border-radius:4px;padding:3px 9px;
+  }
+  .project-links a{
+    font-family:var(--font-mono);font-size:12.5px;text-decoration:none;
+    margin-right:18px;
+  }
+  .project-links a::after{content:" →";}
+
+  /* VERIFIED EXPERIENCE — real timeline, order carries meaning */
+  .timeline{border-left:2px solid var(--line);padding-left:24px;margin-left:6px;}
+  .t-item{position:relative;padding-bottom:26px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";position:absolute;left:-31px;top:4px;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--navy-deep);border:2px solid var(--brass);
+  }
+  .t-year{font-family:var(--font-mono);font-size:11.5px;color:var(--brass-dim);letter-spacing:0.05em;}
+  .t-role{font-weight:600;margin:2px 0 3px;color:var(--off-white);}
+  .t-desc{color:var(--grey);font-size:13.5px;}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  .foot-links a{font-family:var(--font-mono);font-size:12.5px;margin-left:20px;text-decoration:none;color:var(--grey);}
+  .foot-links a:first-child{margin-left:0;}
+  .foot-links a:hover{color:var(--brass);}
+  .foot-note{font-family:var(--font-mono);font-size:11.5px;color:#4a5266;}
+
+  :focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+
+  @media (max-width:640px){
+    nav{display:none;}
+    .hero{padding:48px 0 40px;}
+    section{padding:44px 0;}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">DESMOINE SMITH <span>/ QA &amp; SDET</span></div>
+    <nav>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="border-top:none;padding-top:74px;">
+  <div class="wrap">
+    <div class="eyebrow">QA Automation Engineer / SDET</div>
+    <h1>I don't just find bugs.<br>I build the <em>proof</em> that they're gone.</h1>
+    <p class="sub">Playwright automation, security validation (STIG/Nessus/ATO), and 20 years of quality-control discipline — from Army equipment audits to enterprise data governance.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="terminal-title">playwright test — task-tracker.spec.ts</div>
+      </div>
+      <div class="terminal-body">
+        <div class="tl" id="termOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-label">01 / Toolkit</div>
+        <h2>What I test with</h2>
+      </div>
+    </div>
+    <div class="toolkit-grid">
+      <div class="tool-card">
+        <h3>Automation</h3>
+        <p>Playwright (TypeScript, JavaScript, C#), Page Object Model, cross-browser regression suites.</p>
+      </div>
+      <div class="tool-card">
+        <h3>API &amp; Data Validation</h3>
+        <p>REST API testing, T-SQL data validation, schema and contract checks against production-shaped data.</p>
+      </div>
+      <div class="tool-card">
+        <h3>Security &amp; Compliance</h3>
+        <p>DISA STIG evaluations, Tenable Nessus scans, ATO package support, CEH &amp; CND certified.</p>
+      </div>
+      <div class="tool-card">
+        <h3>CI/CD</h3>
+        <p>GitHub Actions test pipelines, automated regression on push, pass/fail reporting.</p>
+      </div>
+      <div class="tool-card">
+        <h3>Languages</h3>
+        <p>C#, TypeScript/JavaScript, T-SQL, PowerShell, Bash.</p>
+      </div>
+      <div class="tool-card">
+        <h3>Governance</h3>
+        <p>ISO 27001 Lead Auditor, metadata &amp; classification standards, audit-trail design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-label">02 / Projects</div>
+        <h2>Test coverage, built in the open</h2>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <h3>Task Tracker — Playwright Regression Suite</h3>
+        </div>
+        <span class="status progress">In progress</span>
+      </div>
+      <p class="desc">End-to-end Playwright suite (TypeScript) against a live Blazor WASM task tracker — form validation, CRUD flows, and localStorage persistence checks, wired into GitHub Actions on every push.</p>
+      <div class="stack">
+        <span class="chip">Playwright</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">GitHub Actions</span>
+      </div>
+      <div class="project-links">
+        <a href="https://dez84.github.io/task-tracker-demo/" target="_blank" rel="noopener">Live app under test</a>
+        <a href="https://github.com/dez84" target="_blank" rel="noopener">Repo (coming soon)</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <h3>Asset Governance Tracker — API &amp; UI Test Suite</h3>
+        </div>
+        <span class="status progress">Planned</span>
+      </div>
+      <p class="desc">C# Playwright suite validating a custom ASP.NET Core MVC + EF Core governance app — role-based access checks, audit-log integrity tests, and classification-change assertions.</p>
+      <div class="stack">
+        <span class="chip">Playwright (C#)</span>
+        <span class="chip">ASP.NET Core</span>
+        <span class="chip">EF Core</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="section-label">03 / Verified Experience</div>
+        <h2>Quality control, in order</h2>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-year">2004 – 2016</div>
+        <div class="t-role">U.S. Army — Logistics &amp; Data Operations</div>
+        <div class="t-desc">Trained and led technicians in QC inspections and compliance audits across 260+ assets valued above $4M.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2019 – 2021</div>
+        <div class="t-role">Nakupuna Companies (Dept. of the Navy)</div>
+        <div class="t-desc">Produced QA certifications and supported Financial Improvement and Audit Readiness (FIAR) documentation.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2022 – 2026</div>
+        <div class="t-role">ByteForza Inc (Department of the Army)</div>
+        <div class="t-desc">QA tested and validated stored procedures across three internal applications; ran DISA STIG evaluations and Tenable Nessus scans supporting ATO packages; built a Playwright automation framework in C# and JavaScript.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2026</div>
+        <div class="t-role">TEKsystems (Ensemble Health Partners)</div>
+        <div class="t-desc">Set the data profiling and validation standard other engineers built against.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap foot-row">
+    <div class="foot-note">Graham, WA · Active Secret Clearance · Open to remote</div>
+    <div class="foot-links">
+      <a href="https://github.com/dez84" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/desmoine-smith" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:dsmith2284@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var lines = [
+    {t:'<span class="muted">$ npx playwright test</span>', d:0},
+    {t:'<span class="muted">Running 6 tests using 1 worker</span>', d:400},
+    {t:'', d:100},
+    {t:'  <span class="pass">✓</span>  adds a new task with title and due date', d:250},
+    {t:'  <span class="pass">✓</span>  marks a task complete', d:250},
+    {t:'  <span class="pass">✓</span>  deletes a task and updates the list', d:250},
+    {t:'  <span class="pass">✓</span>  persists tasks after page reload', d:250},
+    {t:'  <span class="pass">✓</span>  rejects empty task title', d:250},
+    {t:'  <span class="pass">✓</span>  shows empty state with no tasks', d:250},
+    {t:'', d:150},
+    {t:'  <span class="pass">6 passed</span> <span class="muted">(1.8s)</span>', d:200},
+    {t:'', d:100},
+    {t:'<span class="brass">$</span><span class="cursor"></span>', d:0}
+  ];
+  var el = document.getElementById('termOut');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){
+    el.innerHTML = lines.map(function(l){return l.t;}).join('\n');
+    return;
+  }
+  var i = 0;
+  function next(){
+    if(i >= lines.length) return;
+    var line = document.createElement('div');
+    line.innerHTML = lines[i].t;
+    el.appendChild(line);
+    i++;
+    setTimeout(next, lines[i-1].d + 90);
+  }
+  next();
+})();
+</script>
+
+</body>
+</html>
